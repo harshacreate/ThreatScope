@@ -74,6 +74,14 @@ def test_port_scan_ignores_allowed_connections():
     assert not detect_port_scan(events, threshold=3)
 
 
+def test_suspicious_process_ignores_exact_duplicate_log_rows():
+    from datetime import datetime
+    from threatscope.detect import ProcessEvent
+    event = ProcessEvent(datetime(2026, 3, 1, 9, 0, 0), "web-01", "www-data",
+                         "nginx", "bash", "bash -i")
+    assert len(detect_suspicious_process([event, event])) == 1
+
+
 def test_multi_source_correlation_orders_deduplicates_and_keeps_evidence():
     from threatscope.detect import Alert, correlate_alerts
     def alert(rule, time, actor="198.51.100.50", evidence=None):

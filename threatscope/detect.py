@@ -216,8 +216,12 @@ _SUSPICIOUS_COMMANDS = (
 
 
 def detect_suspicious_process(events: List[ProcessEvent]) -> List[Alert]:
-    alerts = []
+    alerts, seen = [], set()
     for event in events:
+        event_key = (event.ts, event.host, event.user, event.parent, event.process, event.command)
+        if event_key in seen:
+            continue
+        seen.add(event_key)
         command = event.command.lower()
         parent = event.parent.lower()
         indicator = next((x for x in _SUSPICIOUS_COMMANDS if x in command), None)

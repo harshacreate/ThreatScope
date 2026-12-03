@@ -62,6 +62,18 @@ def test_detection_thresholds_change_expected_matches():
     assert detect_suspicious_process(parse_process(lines("process.log")))
 
 
+def test_port_scan_ignores_allowed_connections():
+    from datetime import datetime, timedelta
+    from threatscope.detect import FwEvent
+    start = datetime(2026, 3, 1, 9, 0, 0)
+    events = [
+        FwEvent(start + timedelta(seconds=index), "198.51.100.20", "10.0.0.8",
+                8000 + index, "ALLOW")
+        for index in range(4)
+    ]
+    assert not detect_port_scan(events, threshold=3)
+
+
 def test_multi_source_correlation_orders_deduplicates_and_keeps_evidence():
     from threatscope.detect import Alert, correlate_alerts
     def alert(rule, time, actor="198.51.100.50", evidence=None):

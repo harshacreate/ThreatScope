@@ -182,6 +182,8 @@ def detect_port_scan(events: List[FwEvent], threshold=15, window=60) -> List[Ale
     seen: Dict[str, set] = defaultdict(set)
     fired, alerts = set(), []
     for e in events:
+        if e.action.upper() not in {"DENY", "DROP", "REJECT"}:
+            continue
         q = ports[e.src_ip]; q.append((e.ts, e.dst_port)); seen[e.src_ip].add(e.dst_port)
         while q and (e.ts - q[0][0]) > timedelta(seconds=window):
             old = q.popleft()

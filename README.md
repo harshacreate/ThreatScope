@@ -86,3 +86,7 @@ Limits
 The sample data is made up. The public sample has no labels for safe events, and the rules cover only a few cases. This is a learning project, not a security monitor for real systems.
 
 The code is under the MIT license.
+
+Evaluation guide
+
+See the [evaluation guide](docs/evaluation-guide.md) for a repeatable check, result interpretation, and limitations.

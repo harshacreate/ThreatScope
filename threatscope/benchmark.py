@@ -51,6 +51,8 @@ def _rates(tp: int, fp: int, fn: int) -> Tuple[float, float]:
 
 
 def run(seeds: int = 25) -> Dict:
+    if type(seeds) is not int or seeds < 1:
+        raise ValueError("seeds must be a positive integer")
     totals = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0})
     for seed in range(1, seeds + 1):
         auth, fw, web, proc = _events(seed)
@@ -82,6 +84,7 @@ def run(seeds: int = 25) -> Dict:
     return {
         "dataset": "SYNTHETIC: gen_data noise with injected incidents",
         "seeds": seeds,
+        "seed_values": list(range(1, seeds + 1)),
         "per_rule": per_rule,
         "overall": {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r},
         "sweeps": {
@@ -92,7 +95,13 @@ def run(seeds: int = 25) -> Dict:
 
 
 def main():
-    print(json.dumps(run(), indent=2))
+    import argparse
+    parser = argparse.ArgumentParser(description="Evaluate rules across synthetic log seeds.")
+    parser.add_argument("--seeds", type=int, default=25)
+    args = parser.parse_args()
+    if args.seeds < 1:
+        parser.error("--seeds must be a positive integer")
+    print(json.dumps(run(args.seeds), indent=2))
 
 
 if __name__ == "__main__":

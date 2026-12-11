@@ -1,2 +1,2 @@
-sigma-cli==4.0.1
+sigma-cli==4.1.2
 PySigma==2.1.0

@@ -10,3 +10,12 @@ htmlcov/
 *.log.tmp
 threatscope/data/sample-traffic.pcap
 threatscope/data/real-data/
+
+coverage.xml
+*.sqlite3
+.env.*
+!.env.example
+*.log
+*.key
+*.pem
+SESSION_HANDOFF.md

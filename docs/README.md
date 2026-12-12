@@ -8,4 +8,4 @@ This folder has the project page, pictures, and diagrams.
 
 `diagrams/`: Pictures that show how the app works, plus charts from test results.
 
-The report, slides, summary, demo script, and viva questions are in [`../report/`](../report/).
+[Project overview](../PROJECT_OVERVIEW.md) · [Evaluation guide](evaluation-guide.md) · [Run locally](../README.md#run-locally)
